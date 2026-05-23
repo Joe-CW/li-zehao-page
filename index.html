@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李泽豪 | 未来可期</title>
+<style>
+  :root {
+    --primary: #E67E22;
+    --primary-dark: #D35400;
+    --accent: #F39C12;
+    --bg: #FFFDF7;
+    --card-bg: #FFFFFF;
+    --text: #2C3E50;
+    --text-light: #5D6D7E;
+    --golden: #F1C40F;
+    --warm-bg: #FFF8EC;
+    --shadow: 0 4px 24px rgba(0,0,0,.06);
+    --radius: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--text); background: var(--bg); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(160deg, #FFF8EC 0%, #FFECD2 30%, #FFE0B2 60%, #FFFDF7 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 10%; right: 15%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(241,196,15,.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: 5%; left: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(230,126,34,.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero .container { max-width: 720px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+  .hero .welcome { font-size: .9rem; letter-spacing: .06em; color: var(--primary-dark); margin-bottom: 20px; font-weight: 500; }
+  .hero h1 { font-size: 4rem; font-weight: 900; color: var(--text); margin-bottom: 16px; letter-spacing: -.02em; line-height: 1.2; }
+  .hero h1 .highlight { color: var(--primary); }
+  .hero .motto {
+    display: inline-block; font-size: 1.6rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--golden));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; margin-bottom: 24px;
+  }
+  .hero .intro { font-size: 1.1rem; color: var(--text-light); max-width: 480px; margin: 0 auto 40px; }
+  .hero .scroll-hint { font-size: .8rem; color: var(--text-light); opacity: .6; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+  /* ── Sections ── */
+  section { padding: 80px 0; }
+  section .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-header h2 { font-size: 2rem; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+  .section-header .sub { color: var(--text-light); font-size: .95rem; }
+  .section-header .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--golden); margin: 12px auto 0;
+  }
+
+  /* ── Timeline ── */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 16px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--golden), var(--primary), var(--golden));
+    border-radius: 1px;
+  }
+  .timeline-item { position: relative; margin-bottom: 40px; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-item .dot {
+    position: absolute; left: -28px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--primary); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+  .timeline-item:last-child .dot {
+    background: var(--golden); box-shadow: 0 0 0 3px var(--golden), 0 0 16px rgba(241,196,15,.4);
+  }
+  .timeline-item .year { font-size: .8rem; font-weight: 700; color: var(--primary-dark); letter-spacing: .04em; margin-bottom: 4px; }
+  .timeline-item h3 { font-size: 1.15rem; color: var(--text); margin-bottom: 6px; }
+  .timeline-item p { font-size: .92rem; color: var(--text-light); }
+
+  /* ── Quote Card ── */
+  .quote-section { background: var(--warm-bg); }
+  .quote-card {
+    background: var(--card-bg); border-radius: var(--radius); padding: 48px 40px;
+    box-shadow: var(--shadow); text-align: center; position: relative;
+    border-left: 4px solid var(--golden);
+  }
+  .quote-card::before { content: '"'; font-size: 6rem; color: var(--golden); opacity: .25; position: absolute; top: 10px; left: 24px; line-height: 1; font-family: Georgia, serif; }
+  .quote-card p { font-size: 1.2rem; color: var(--text); font-style: italic; position: relative; z-index: 1; line-height: 1.8; }
+  .quote-card .author { margin-top: 16px; font-size: .9rem; color: var(--primary-dark); font-weight: 600; font-style: normal; }
+
+  /* ── Values Cards ── */
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .value-card {
+    background: var(--card-bg); border-radius: var(--radius); padding: 36px 24px;
+    box-shadow: var(--shadow); text-align: center; transition: transform .25s;
+    border-top: 3px solid var(--golden);
+  }
+  .value-card:hover { transform: translateY(-4px); }
+  .value-card .icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .value-card h4 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+  .value-card p { font-size: .88rem; color: var(--text-light); }
+
+  /* ── Future Banner ── */
+  .future-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, #E67E22 50%, var(--golden) 100%);
+    color: #fff; text-align: center; padding: 72px 0; position: relative; overflow: hidden;
+  }
+  .future-banner::before {
+    content: ''; position: absolute; top: -20%; right: -5%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .future-banner h2 { font-size: 2.4rem; font-weight: 800; margin-bottom: 12px; position: relative; }
+  .future-banner p { font-size: 1.1rem; opacity: .85; max-width: 500px; margin: 0 auto; position: relative; }
+  .future-banner .big-text { font-size: 3rem; font-weight: 900; margin-top: 20px; position: relative; letter-spacing: .06em; }
+
+  /* ── Footer ── */
+  footer { text-align: center; padding: 36px 0; color: var(--text-light); font-size: .85rem; }
+
+  /* ── Animations ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.6rem; }
+    .values-grid { grid-template-columns: 1fr; }
+    .timeline { padding-left: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+    <div class="welcome">✦ 个人简介 ✦</div>
+    <h1>李<span class="highlight">泽</span>豪</h1>
+    <div class="motto">未来可期</div>
+    <p class="intro">从清远华侨中学出发，辗转广工商与深职院，经历过港理工的遗憾，如今踏上专升本新征程——每一步都是向上生长的力量。</p>
+    <div class="scroll-hint">↓ 了解更多</div>
+  </div>
+</header>
+
+<!-- Timeline -->
+<section id="story">
+  <div class="container">
+    <div class="section-header">
+      <h2>成长之路</h2>
+      <div class="dot"></div>
+      <p class="sub">走过的每一步，都算数</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="dot"></div>
+        <div class="year">2019 — 2022</div>
+        <h3>清远华侨中学</h3>
+        <p>高中三年，在侨中打下坚实基础，青涩岁月里埋下对未来的憧憬与向往。</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="dot"></div>
+        <div class="year">2022 — 2023</div>
+        <h3>广东工商职业技术大学</h3>
+        <p>大学第一站，在广工商接触更广阔的世界，萌发转战更大平台的想法。</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="dot"></div>
+        <div class="year">2023 — 2025</div>
+        <h3>深圳职业技术学院 · 项目实战</h3>
+        <p>转入深职院后投身实际项目，在实干中磨砺技术能力，积累了宝贵的实战经验。</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="dot"></div>
+        <div class="year">2025</div>
+        <h3>香港理工大学 · 遗憾落榜</h3>
+        <p>勇敢申请港理工，虽最终未能如愿，但这段经历让人更清楚自己想要什么、该往哪里去。</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="dot"></div>
+        <div class="year">2026</div>
+        <h3>专升本考试 · 新的起点</h3>
+        <p>刚刚完成专升本考试，即将踏入东莞城市学院继续深造。不是终点，而是全新的起跑线。</p>
+      </div>
+      <div class="timeline-item fade-up">
+        <div class="dot"></div>
+        <div class="year">现在 & 未来</div>
+        <h3>东莞城市学院 · 蓄势待发</h3>
+        <p>准备入学，在新的舞台上继续书写自己的故事。前路漫漫亦灿灿，一切才刚刚开始。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="quote-section">
+  <div class="container">
+    <div class="quote-card fade-up">
+      <p>人生的道路不会一帆风顺，但每一次转折都不是弯路，而是在为下一次冲刺蓄力。</p>
+      <div class="author">—— 李泽豪</div>
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <h2>他的底色</h2>
+      <div class="dot"></div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-up">
+        <div class="icon">🎯</div>
+        <h4>目标清晰</h4>
+        <p>从广工商到深职院再到专升本，每一步都朝着更好的自己前进。</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="icon">🔄</div>
+        <h4>敢于转身</h4>
+        <p>不纠结于沉没成本，敢于转换赛道，在变化中寻找最适合自己的路。</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="icon">☀️</div>
+        <h4>永远向阳</h4>
+        <p>即使遇到港理工的挫折，也能迅速站起来，继续奔赴下一个目标。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Future -->
+<section class="future-banner">
+  <div class="container">
+    <h2>这不是终点</h2>
+    <p>东莞城市学院是一个全新的开始，未来还有无限可能等待着他去探索与创造。</p>
+    <div class="big-text">未来可期 ✨</div>
+  </div>
+</section>
+
+<footer>
+  <p>愿你在新的旅程中，遇见更好的自己。</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
